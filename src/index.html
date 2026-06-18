@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:"
+    />
+    <title>PDF Editor</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="toolbar">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="PDF Editor logo" class="brand-logo" />
+          <div>
+            <h1>PDF Editor</h1>
+            <p class="subtitle">Read, annotate, and save PDFs on Windows</p>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button id="btn-open" type="button" class="btn primary">Open PDF</button>
+          <button id="btn-save" type="button" class="btn" disabled>Save PDF</button>
+        </div>
+      </header>
+
+      <section class="tool-strip">
+        <div class="tool-group">
+          <span class="tool-label">Tools</span>
+          <button id="tool-select" type="button" class="tool-btn active" data-tool="select" title="Select">Select</button>
+          <button id="tool-highlight" type="button" class="tool-btn" data-tool="highlight" title="Highlight">Highlight</button>
+          <button id="tool-text" type="button" class="tool-btn" data-tool="text" title="Add text">Text</button>
+          <button id="tool-draw" type="button" class="tool-btn" data-tool="draw" title="Draw">Draw</button>
+        </div>
+
+        <div class="tool-group">
+          <span class="tool-label">Color</span>
+          <input id="color-picker" type="color" value="#facc15" aria-label="Annotation color" />
+        </div>
+
+        <div class="tool-group">
+          <span class="tool-label">Pages</span>
+          <button id="btn-prev" type="button" class="tool-btn" disabled>Previous</button>
+          <span id="page-indicator">0 / 0</span>
+          <button id="btn-next" type="button" class="tool-btn" disabled>Next</button>
+        </div>
+
+        <div class="tool-group">
+          <button id="btn-undo" type="button" class="tool-btn" disabled>Undo</button>
+          <button id="btn-clear-page" type="button" class="tool-btn" disabled>Clear Page</button>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <img src="assets/hero.svg" alt="Document preview illustration" class="hero-image" />
+          <div class="file-panel">
+            <h2>Document</h2>
+            <p id="file-name" class="file-name">No file open</p>
+            <ul class="tips">
+              <li>Open a PDF to start reading.</li>
+              <li>Use Highlight, Text, or Draw to edit.</li>
+              <li>Save exports a new PDF with your edits.</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="viewer-panel">
+          <div id="empty-state" class="empty-state">
+            <img src="assets/empty-state.svg" alt="Open a PDF to begin" />
+            <h2>Open a PDF to get started</h2>
+            <p>Click <strong>Open PDF</strong> to load a document for reading and editing.</p>
+          </div>
+
+          <div id="viewer-container" class="viewer-container hidden">
+            <div id="page-wrapper" class="page-wrapper">
+              <canvas id="pdf-canvas"></canvas>
+              <canvas id="annotation-canvas"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="status-bar">
+        <span id="status-text">Ready</span>
+      </footer>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
