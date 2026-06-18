@@ -6,8 +6,8 @@ contextBridge.exposeInMainWorld('pdfEditor', {
   writePdf: (filePath, base64Data) => ipcRenderer.invoke('file:writePdf', filePath, base64Data),
 
   signUp: (email, password, displayName) =>
-    ipcRenderer.invoke('auth:signUp', email, password, displayName),
-  signIn: (email, password) => ipcRenderer.invoke('auth:signIn', email, password),
+    ipcRenderer.invoke('auth:signUp', { email, password, displayName }),
+  signIn: (email, password) => ipcRenderer.invoke('auth:signIn', { email, password }),
   signOut: () => ipcRenderer.invoke('auth:signOut'),
   getSession: () => ipcRenderer.invoke('auth:getSession'),
   getAuthProviderType: () => ipcRenderer.invoke('auth:getProviderType'),

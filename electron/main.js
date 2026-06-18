@@ -46,12 +46,12 @@ app.on('window-all-closed', () => {
   }
 });
 
-ipcMain.handle('auth:signUp', async (_event, email, password, displayName) => {
-  return authProvider.signUp(email, password, displayName);
+ipcMain.handle('auth:signUp', async (_event, payload) => {
+  return authProvider.signUp(payload);
 });
 
-ipcMain.handle('auth:signIn', async (_event, email, password) => {
-  return authProvider.signIn(email, password);
+ipcMain.handle('auth:signIn', async (_event, payload) => {
+  return authProvider.signIn(payload);
 });
 
 ipcMain.handle('auth:signOut', async () => {

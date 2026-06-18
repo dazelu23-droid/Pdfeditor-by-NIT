@@ -6,6 +6,22 @@ const path = require('path');
 const SALT_ROUNDS = 10;
 const SESSION_DAYS = 30;
 
+function normalizeCredentials(emailOrPayload, password, displayName) {
+  if (emailOrPayload && typeof emailOrPayload === 'object') {
+    return {
+      email: String(emailOrPayload.email || '').trim(),
+      password: String(emailOrPayload.password || ''),
+      displayName: String(emailOrPayload.displayName || '').trim()
+    };
+  }
+
+  return {
+    email: String(emailOrPayload || '').trim(),
+    password: String(password || ''),
+    displayName: String(displayName || '').trim()
+  };
+}
+
 class AuthProvider {
   async signUp(_email, _password, _displayName) {
     throw new Error('Not implemented');
@@ -70,11 +86,16 @@ class LocalAuthProvider extends AuthProvider {
     }
   }
 
-  async signUp(email, password, displayName) {
+  async signUp(emailOrPayload, password, displayName) {
     await this.ensureDataDir();
-    const normalizedEmail = email.trim().toLowerCase();
+    const { email, password: rawPassword, displayName: rawDisplayName } = normalizeCredentials(
+      emailOrPayload,
+      password,
+      displayName
+    );
+    const normalizedEmail = email.toLowerCase();
 
-    if (!normalizedEmail || !password || password.length < 6) {
+    if (!normalizedEmail || !rawPassword || rawPassword.length < 6) {
       throw new Error('Email and password (6+ chars) are required');
     }
 
@@ -86,8 +107,8 @@ class LocalAuthProvider extends AuthProvider {
     const user = {
       id: uuidv4(),
       email: normalizedEmail,
-      passwordHash: await bcrypt.hash(password, SALT_ROUNDS),
-      displayName: displayName?.trim() || normalizedEmail.split('@')[0],
+      passwordHash: await bcrypt.hash(rawPassword, SALT_ROUNDS),
+      displayName: rawDisplayName || normalizedEmail.split('@')[0],
       createdAt: new Date().toISOString()
     };
 
@@ -98,8 +119,9 @@ class LocalAuthProvider extends AuthProvider {
     return { user: this.sanitizeUser(user), session };
   }
 
-  async signIn(email, password) {
-    const normalizedEmail = email.trim().toLowerCase();
+  async signIn(emailOrPayload, password) {
+    const { email, password: rawPassword } = normalizeCredentials(emailOrPayload, password);
+    const normalizedEmail = email.toLowerCase();
     const store = await this.readJson(this.usersPath, { users: [] });
     const user = store.users.find((u) => u.email === normalizedEmail);
 
@@ -107,7 +129,7 @@ class LocalAuthProvider extends AuthProvider {
       throw new Error('Invalid email or password');
     }
 
-    const valid = await bcrypt.compare(password, user.passwordHash);
+    const valid = await bcrypt.compare(rawPassword, user.passwordHash);
     if (!valid) {
       throw new Error('Invalid email or password');
     }

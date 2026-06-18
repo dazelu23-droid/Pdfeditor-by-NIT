@@ -16,6 +16,12 @@ const userDisplay = document.getElementById('user-display');
 
 let mode = 'signin';
 
+function formatAuthError(error) {
+  const message = error?.message || 'Something went wrong';
+  const match = message.match(/Error: (.+)$/);
+  return match ? match[1] : message.replace(/^Error invoking remote method '[^']+':\s*/i, '');
+}
+
 function showError(message) {
   authError.textContent = message;
   authError.classList.remove('hidden');
@@ -79,7 +85,7 @@ authForm.addEventListener('submit', async (event) => {
 
     enterApp(result.user);
   } catch (error) {
-    showError(error.message || 'Something went wrong');
+    showError(formatAuthError(error));
   } finally {
     authSubmit.disabled = false;
     authSubmit.textContent = mode === 'signin' ? 'Sign In' : 'Create Account';
