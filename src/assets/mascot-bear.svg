@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Friendly bear mascot">
+  <ellipse cx="60" cy="118" rx="40" ry="12" fill="#000" opacity="0.12"/>
+  <circle cx="28" cy="42" r="16" fill="#c4a484" stroke="#92704a" stroke-width="3"/>
+  <circle cx="92" cy="42" r="16" fill="#c4a484" stroke="#92704a" stroke-width="3"/>
+  <circle cx="60" cy="74" r="44" fill="#d2b48c" stroke="#92704a" stroke-width="3"/>
+  <ellipse cx="60" cy="82" rx="22" ry="18" fill="#fde68a"/>
+  <circle cx="44" cy="68" r="6" fill="#1e293b"/>
+  <circle cx="76" cy="68" r="6" fill="#1e293b"/>
+  <ellipse cx="60" cy="78" rx="10" ry="7" fill="#78350f"/>
+  <path d="M48 94 Q60 104 72 94" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+</svg>

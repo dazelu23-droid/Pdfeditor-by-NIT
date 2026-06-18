@@ -1,0 +1,207 @@
+/* Cartoon auth screen */
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.sky-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 45%, #fef08a 100%);
+}
+
+.sun {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #facc15);
+  box-shadow: 0 0 60px rgba(250, 204, 21, 0.6);
+  animation: pulse-sun 4s ease-in-out infinite;
+}
+
+@keyframes pulse-sun {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 50px;
+  opacity: 0.92;
+  animation: drift 28s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud-1 { width: 120px; height: 40px; top: 15%; left: -140px; animation-duration: 35s; }
+.cloud-1::before { width: 50px; height: 50px; top: -25px; left: 20px; }
+.cloud-1::after { width: 60px; height: 45px; top: -18px; left: 55px; }
+
+.cloud-2 { width: 100px; height: 35px; top: 28%; left: -120px; animation-duration: 42s; animation-delay: -10s; }
+.cloud-2::before { width: 45px; height: 45px; top: -22px; left: 15px; }
+.cloud-2::after { width: 55px; height: 40px; top: -15px; left: 45px; }
+
+.cloud-3 { width: 140px; height: 45px; top: 8%; left: -160px; animation-duration: 50s; animation-delay: -20s; }
+.cloud-3::before { width: 55px; height: 55px; top: -28px; left: 25px; }
+.cloud-3::after { width: 65px; height: 50px; top: -20px; left: 65px; }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 300px)); }
+}
+
+.auth-mascots {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 5%;
+  pointer-events: none;
+}
+
+.mascot {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+  animation: bounce 3s ease-in-out infinite;
+}
+
+.mascot-left { width: 100px; animation-delay: 0s; }
+.mascot-center { width: 110px; animation-delay: 0.5s; }
+.mascot-right { width: 95px; animation-delay: 1s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.auth-card {
+  position: relative;
+  z-index: 2;
+  width: min(420px, 92vw);
+  padding: 32px 28px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(14, 116, 144, 0.25);
+  border: 3px solid #fff;
+  text-align: center;
+}
+
+.auth-logo {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 8px;
+}
+
+.auth-card h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  color: #0c4a6e;
+}
+
+.auth-tagline {
+  margin: 0 0 20px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #bae6fd;
+  border-radius: 12px;
+  background: #f0f9ff;
+  color: #0369a1;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.auth-tab.active {
+  background: #0ea5e9;
+  border-color: #0284c7;
+  color: #fff;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font: inherit;
+  transition: border-color 0.15s;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.auth-error {
+  margin: 0;
+  padding: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
+
+.btn-cartoon.primary {
+  background: linear-gradient(135deg, #f472b6, #fb923c);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(244, 114, 182, 0.4);
+}
+
+.btn-cartoon.primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.auth-note {
+  margin: 16px 0 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}

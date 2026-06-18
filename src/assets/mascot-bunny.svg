@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Friendly bunny mascot">
+  <ellipse cx="60" cy="118" rx="38" ry="12" fill="#000" opacity="0.12"/>
+  <ellipse cx="38" cy="28" rx="14" ry="34" fill="#ffb6c1" stroke="#e879a9" stroke-width="3"/>
+  <ellipse cx="82" cy="28" rx="14" ry="34" fill="#ffb6c1" stroke="#e879a9" stroke-width="3"/>
+  <circle cx="60" cy="72" r="42" fill="#fff0f5" stroke="#e879a9" stroke-width="3"/>
+  <circle cx="44" cy="66" r="6" fill="#1e293b"/>
+  <circle cx="76" cy="66" r="6" fill="#1e293b"/>
+  <circle cx="46" cy="64" r="2" fill="#fff"/>
+  <circle cx="78" cy="64" r="2" fill="#fff"/>
+  <ellipse cx="60" cy="82" rx="8" ry="5" fill="#fda4af"/>
+  <path d="M48 92 Q60 102 72 92" fill="none" stroke="#be123c" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="34" cy="78" r="8" fill="#fecdd3" opacity="0.7"/>
+  <circle cx="86" cy="78" r="8" fill="#fecdd3" opacity="0.7"/>
+</svg>

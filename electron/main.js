@@ -1,16 +1,21 @@
 const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs/promises');
+const { createAuthProvider } = require('./services/authProvider');
+const { StorageService } = require('./services/storageService');
 
 let mainWindow;
+const dataDir = path.join(app.getPath('userData'), 'skypdf-data');
+const authProvider = createAuthProvider(dataDir);
+const storageService = new StorageService(dataDir);
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    width: 1280,
-    height: 860,
-    minWidth: 900,
-    minHeight: 600,
-    title: 'PDF Editor',
+    width: 1360,
+    height: 900,
+    minWidth: 960,
+    minHeight: 640,
+    title: 'SkyPDF — Cartoon PDF Editor',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -22,7 +27,10 @@ function createWindow() {
   mainWindow.loadFile(path.join(__dirname, '..', 'src', 'index.html'));
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  if (authProvider.initializeStore) {
+    await authProvider.initializeStore();
+  }
   createWindow();
 
   app.on('activate', () => {
@@ -36,6 +44,42 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
     app.quit();
   }
+});
+
+ipcMain.handle('auth:signUp', async (_event, email, password, displayName) => {
+  return authProvider.signUp(email, password, displayName);
+});
+
+ipcMain.handle('auth:signIn', async (_event, email, password) => {
+  return authProvider.signIn(email, password);
+});
+
+ipcMain.handle('auth:signOut', async () => {
+  return authProvider.signOut();
+});
+
+ipcMain.handle('auth:getSession', async () => {
+  return authProvider.getSession();
+});
+
+ipcMain.handle('auth:getProviderType', async () => {
+  return authProvider.getProviderType();
+});
+
+ipcMain.handle('storage:saveSession', async (_event, userId, payload) => {
+  return storageService.saveDocumentSession(userId, payload);
+});
+
+ipcMain.handle('storage:loadSession', async (_event, userId, docId) => {
+  return storageService.loadDocumentSession(userId, docId);
+});
+
+ipcMain.handle('storage:listDocuments', async (_event, userId) => {
+  return storageService.listDocuments(userId);
+});
+
+ipcMain.handle('storage:deleteDocument', async (_event, userId, docId) => {
+  return storageService.deleteDocument(userId, docId);
 });
 
 ipcMain.handle('dialog:openPdf', async () => {

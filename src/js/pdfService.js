@@ -64,6 +64,16 @@ export class PdfViewer {
     await this.renderCurrentPage();
   }
 
+  zoomIn() {
+    this.scale = Math.min(this.scale + 0.2, 3);
+    return this.renderCurrentPage();
+  }
+
+  zoomOut() {
+    this.scale = Math.max(this.scale - 0.2, 0.6);
+    return this.renderCurrentPage();
+  }
+
   async nextPage() {
     await this.goToPage(this.currentPage + 1);
   }
@@ -114,6 +124,11 @@ export class AnnotationStore {
     const removed = this.annotations.pop();
     this.undoStack.push(removed);
     return true;
+  }
+
+  load(annotations) {
+    this.annotations = Array.isArray(annotations) ? annotations.slice() : [];
+    this.undoStack = [];
   }
 }
 

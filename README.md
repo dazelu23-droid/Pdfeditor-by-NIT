@@ -1,23 +1,17 @@
-# PDF Editor (Windows)
+# SkyPDF — Cartoon PDF Editor
 
-Desktop PDF reader and editor built with Electron. Open PDFs, add highlights, text, and freehand drawings, then save a new PDF or build a Windows `.exe`.
+A Windows desktop PDF reader and editor with a fun cartoon sky theme, login/sign-up, auto-save, and `.exe` packaging.
 
 ## Features
 
-- Open and read PDF files
-- Page navigation
-- Highlight regions
-- Add text annotations
-- Freehand drawing
-- Save edited PDF with annotations baked in
-- Export as Windows portable `.exe` or installer
+- **PDF viewing & editing** — highlight, text, freehand draw, page navigation, zoom
+- **Cartoon theme** — sky background, animated clouds, original mascot characters
+- **Login / sign-up** — local accounts (Option C: cloud-ready architecture for later)
+- **Auto-save** — every edit is persisted per user so you never lose work
+- **Navigation** — header dropdowns (File, Edit, View, Help), article dropdowns, footer
+- **Windows `.exe`** — portable and installer builds via electron-builder
 
-## Requirements
-
-- Node.js 18+
-- Windows 10/11 (for building the `.exe`)
-
-## Development
+## Quick start
 
 ```bash
 npm install
@@ -30,23 +24,17 @@ npm start
 npm run build:win
 ```
 
-If the build fails with a symbolic-link permission error on Windows, either enable **Developer Mode** in Windows Settings, or the project already sets `"signAndEditExecutable": false` to avoid that step.
+Outputs in `dist/`:
+- `Cartoon-PDF-Editor-Portable.exe`
+- `Cartoon-PDF-Editor-Setup.exe`
 
-Output appears in `dist/`:
+## Auth
 
-- `PDF-Editor-Portable.exe` — single portable executable
-- `PDF-Editor-Setup.exe` — NSIS installer
-
-## Usage
-
-1. Click **Open PDF** and choose a file.
-2. Pick a tool: **Highlight**, **Text**, or **Draw**.
-3. Navigate pages with **Previous** / **Next**.
-4. Click **Save PDF** to export your annotated document.
+Accounts are stored locally under Electron's user data folder. To switch to cloud auth later, set `AUTH_PROVIDER=cloud` and implement `CloudAuthProvider` in `electron/services/authProvider.js`.
 
 ## Tech stack
 
-- [Electron](https://www.electronjs.org/) — desktop shell
-- [PDF.js](https://mozilla.github.io/pdf.js/) — PDF rendering
-- [pdf-lib](https://pdf-lib.js.org/) — PDF export with annotations
-- [electron-builder](https://www.electron.build/) — Windows packaging
+- Electron 34
+- PDF.js (rendering)
+- pdf-lib (export with annotations)
+- bcryptjs (password hashing)

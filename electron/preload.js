@@ -3,5 +3,19 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('pdfEditor', {
   openPdf: () => ipcRenderer.invoke('dialog:openPdf'),
   savePdf: (defaultName) => ipcRenderer.invoke('dialog:savePdf', defaultName),
-  writePdf: (filePath, base64Data) => ipcRenderer.invoke('file:writePdf', filePath, base64Data)
+  writePdf: (filePath, base64Data) => ipcRenderer.invoke('file:writePdf', filePath, base64Data),
+
+  signUp: (email, password, displayName) =>
+    ipcRenderer.invoke('auth:signUp', email, password, displayName),
+  signIn: (email, password) => ipcRenderer.invoke('auth:signIn', email, password),
+  signOut: () => ipcRenderer.invoke('auth:signOut'),
+  getSession: () => ipcRenderer.invoke('auth:getSession'),
+  getAuthProviderType: () => ipcRenderer.invoke('auth:getProviderType'),
+
+  saveDocumentSession: (userId, payload) =>
+    ipcRenderer.invoke('storage:saveSession', userId, payload),
+  loadDocumentSession: (userId, docId) =>
+    ipcRenderer.invoke('storage:loadSession', userId, docId),
+  listDocuments: (userId) => ipcRenderer.invoke('storage:listDocuments', userId),
+  deleteDocument: (userId, docId) => ipcRenderer.invoke('storage:deleteDocument', userId, docId)
 });

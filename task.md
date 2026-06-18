@@ -1,1 +1,1 @@
-build a pdfeditor that you can read and edit a pdf for windows system, finally export your application as executable file(.exe)
+build a cartoon-themed pdf editor for Windows: read and edit PDFs, login/signup (local accounts, cloud-ready), auto-save all edits, header nav + article dropdowns + footer, export as .exe
