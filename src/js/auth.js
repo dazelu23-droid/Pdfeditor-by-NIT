@@ -9,6 +9,7 @@ const signupNameWrap = document.getElementById('signup-name-wrap');
 const displayNameInput = document.getElementById('display-name');
 const emailInput = document.getElementById('auth-email');
 const passwordInput = document.getElementById('auth-password');
+const togglePasswordBtn = document.getElementById('toggle-password');
 const authError = document.getElementById('auth-error');
 const authSubmit = document.getElementById('auth-submit');
 const btnSignOut = document.getElementById('btn-sign-out');
@@ -32,6 +33,13 @@ function clearError() {
   authError.classList.add('hidden');
 }
 
+function setPasswordVisible(visible) {
+  passwordInput.type = visible ? 'text' : 'password';
+  togglePasswordBtn.setAttribute('aria-pressed', String(visible));
+  togglePasswordBtn.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+  togglePasswordBtn.title = visible ? 'Hide password' : 'Show password';
+}
+
 function setMode(nextMode) {
   mode = nextMode;
   tabSignIn.classList.toggle('active', mode === 'signin');
@@ -39,6 +47,7 @@ function setMode(nextMode) {
   signupNameWrap.classList.toggle('hidden', mode === 'signin');
   authSubmit.textContent = mode === 'signin' ? 'Sign In' : 'Create Account';
   passwordInput.autocomplete = mode === 'signin' ? 'current-password' : 'new-password';
+  setPasswordVisible(false);
   clearError();
 }
 
@@ -65,6 +74,11 @@ async function tryRestoreSession() {
 
 tabSignIn.addEventListener('click', () => setMode('signin'));
 tabSignUp.addEventListener('click', () => setMode('signup'));
+
+togglePasswordBtn?.addEventListener('click', () => {
+  const isVisible = passwordInput.type === 'text';
+  setPasswordVisible(!isVisible);
+});
 
 authForm.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -109,6 +123,7 @@ btnSignOut?.addEventListener('click', async () => {
   authScreen.classList.remove('hidden');
   authForm.reset();
   setMode('signin');
+  setPasswordVisible(false);
 });
 
 tryRestoreSession();

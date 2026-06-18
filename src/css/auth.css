@@ -169,6 +169,55 @@
   transition: border-color 0.15s;
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.password-toggle:hover {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.password-toggle .hidden {
+  display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye-open {
+  display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye-closed {
+  display: block;
+}
+
 .field input:focus {
   outline: none;
   border-color: #38bdf8;
