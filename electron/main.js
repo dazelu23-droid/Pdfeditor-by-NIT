@@ -113,7 +113,7 @@ ipcMain.handle('dialog:openPdf', async () => {
   const data = await fs.readFile(filePath);
   return {
     filePath,
-    data: data.toString('base64')
+    data
   };
 });
 

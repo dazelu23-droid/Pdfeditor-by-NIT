@@ -229,7 +229,7 @@ async function openPdf() {
     state.filePath = result.filePath;
     state.fileName = result.filePath.split(/[\\/]/).pop() || 'document.pdf';
 
-    const pageCount = await viewer.loadFromBase64(result.data);
+    const pageCount = await viewer.loadFromBytes(result.data);
     elements.emptyState.classList.add('hidden');
     elements.viewerContainer.classList.remove('hidden');
     elements.fileName.textContent = state.fileName;

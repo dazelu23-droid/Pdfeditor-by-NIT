@@ -1,7 +1,32 @@
 import * as pdfjsLib from '../../node_modules/pdfjs-dist/build/pdf.mjs';
 import { PDFDocument, rgb, StandardFonts } from '../../node_modules/pdf-lib/dist/pdf-lib.esm.min.js';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = '../vendor/pdf.worker.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+  '../vendor/pdf.worker.min.mjs',
+  import.meta.url
+).href;
+
+function toUint8Array(data) {
+  if (data instanceof Uint8Array) {
+    return data;
+  }
+  if (ArrayBuffer.isView(data)) {
+    return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+  }
+  if (data instanceof ArrayBuffer) {
+    return new Uint8Array(data);
+  }
+  return new Uint8Array(data);
+}
+
+function base64ToBytes(base64Data) {
+  const binary = atob(base64Data);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
 
 export class PdfViewer {
   constructor(pdfCanvas, annotationCanvas) {
@@ -16,19 +41,18 @@ export class PdfViewer {
     this.pageViewport = null;
   }
 
-  async loadFromBase64(base64Data) {
-    const binary = atob(base64Data);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i += 1) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-
+  async loadFromBytes(data) {
+    const bytes = toUint8Array(data);
     this.originalBytes = bytes.slice();
-    const loadingTask = pdfjsLib.getDocument({ data: bytes });
+    const loadingTask = pdfjsLib.getDocument({ data: this.originalBytes });
     this.pdfDoc = await loadingTask.promise;
     this.currentPage = 1;
     await this.renderCurrentPage();
     return this.pdfDoc.numPages;
+  }
+
+  async loadFromBase64(base64Data) {
+    return this.loadFromBytes(base64ToBytes(base64Data));
   }
 
   get pageCount() {
