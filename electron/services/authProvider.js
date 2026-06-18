@@ -7,18 +7,18 @@ const SALT_ROUNDS = 10;
 const SESSION_DAYS = 30;
 
 function normalizeCredentials(emailOrPayload, password, displayName) {
-  if (emailOrPayload && typeof emailOrPayload === 'object') {
+  if (emailOrPayload && typeof emailOrPayload === 'object' && !Array.isArray(emailOrPayload)) {
     return {
-      email: String(emailOrPayload.email || '').trim(),
-      password: String(emailOrPayload.password || ''),
-      displayName: String(emailOrPayload.displayName || '').trim()
+      email: String(emailOrPayload.email ?? '').trim(),
+      password: String(emailOrPayload.password ?? ''),
+      displayName: String(emailOrPayload.displayName ?? '').trim()
     };
   }
 
   return {
-    email: String(emailOrPayload || '').trim(),
-    password: String(password || ''),
-    displayName: String(displayName || '').trim()
+    email: String(emailOrPayload ?? '').trim(),
+    password: String(password ?? ''),
+    displayName: String(displayName ?? '').trim()
   };
 }
 

@@ -74,6 +74,16 @@ authForm.addEventListener('submit', async (event) => {
   const password = passwordInput.value;
   const displayName = displayNameInput.value.trim();
 
+  if (!email || !password) {
+    showError('Please enter your email and password.');
+    return;
+  }
+
+  if (password.length < 6) {
+    showError('Password must be at least 6 characters.');
+    return;
+  }
+
   authSubmit.disabled = true;
   authSubmit.textContent = mode === 'signin' ? 'Signing in…' : 'Creating account…';
 

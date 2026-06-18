@@ -46,12 +46,28 @@ app.on('window-all-closed', () => {
   }
 });
 
-ipcMain.handle('auth:signUp', async (_event, payload) => {
-  return authProvider.signUp(payload);
+function toAuthPayload(arg1, arg2, arg3) {
+  if (arg1 && typeof arg1 === 'object' && !Array.isArray(arg1)) {
+    return {
+      email: arg1.email,
+      password: arg1.password,
+      displayName: arg1.displayName
+    };
+  }
+
+  return {
+    email: arg1,
+    password: arg2,
+    displayName: arg3
+  };
+}
+
+ipcMain.handle('auth:signUp', async (_event, arg1, arg2, arg3) => {
+  return authProvider.signUp(toAuthPayload(arg1, arg2, arg3));
 });
 
-ipcMain.handle('auth:signIn', async (_event, payload) => {
-  return authProvider.signIn(payload);
+ipcMain.handle('auth:signIn', async (_event, arg1, arg2) => {
+  return authProvider.signIn(toAuthPayload(arg1, arg2));
 });
 
 ipcMain.handle('auth:signOut', async () => {
